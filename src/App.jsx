@@ -9,6 +9,7 @@ import Question from './Components/Questions.jsx'
 import Progress from './Components/Progress.jsx'
 import FinishScreen from './Components/FinishScreen.jsx'
 import Timer from './Components/Timer.jsx'
+import PlayerCard from './bughunt/PlayerCard.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
@@ -46,6 +47,7 @@ function App() {
       <div className="min-h-screen bg-stone-100 text-stone-800">
         <main className="mx-auto max-w-xl px-6 py-10">
           <Header />
+          <PlayerCard />
           {status === 'loading' && <Message text="Loading questions..." />}
           {status === 'error' && (
             <Message text="Could not load the questions." />

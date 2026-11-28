@@ -30,7 +30,8 @@ P10: B, because moving <Header/> outside <SettingsContext> causes useContext(Set
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: The page goes completely blank on load, and the Console throws Error: Too many re-renders. React limits the number of renders to prevent an infinite loop. Why it happened: On the Bonus +5 XP button, onClick={giveBonus()} has parentheses (), which executes giveBonus() immediately during render instead of waiting for a click. Calling setXp inside render schedules a re-render, which calls giveBonus() again in an endless loop. Fix: Remove the parentheses so you pass the function reference instead of calling it
+
 Bug 2:
 Bug 3:
 Bug 4:
