@@ -17,7 +17,10 @@ P4: A — 0 / 120 points. Two options look normal, the other two turn green and 
 
 P5: B, because dispatch does not re-render the component immediately inside the click handler, so the Next button is not in the DOM yet when nextRef.current.focus() runs and nextRef.current is still null—throwing a null error in the Console while the button still renders unfocused.
 
-P7:
+P6: B, because <Timer> is only rendered inside {status === 'active' && (...)} in App.jsx. When the game ends and status changes to 'finished', React unmounts <Timer> from the screen and automatically runs its useEffect cleanup function (clearInterval), stopping the timer.
+
+P7: B, because in development React Strict Mode mounts <Timer> twice, starting two separate setInterval loops. Without a cleanup function calling clearInterval(id), the first interval never stops when Strict Mode unmounts it, so both intervals run at the same time and subtract 2 seconds for every 1 real second.
+
 P8:
 P9:
 P10:

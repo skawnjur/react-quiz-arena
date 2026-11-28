@@ -5,7 +5,8 @@ function Timer({ secondsLeft, dispatch }) {
     const id = setInterval(() => {
       dispatch({ type: 'tick' })
     }, 1000)
-    return () => clearInterval(id)
+    
+  return () => clearInterval(id)
   }, [dispatch])
 
   const minutes = Math.floor(secondsLeft / 60)

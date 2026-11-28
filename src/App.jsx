@@ -1,15 +1,23 @@
 import { useReducer, useEffect } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
+import { useLocalStorage } from './useLocalStorage.js'
 import Header from './Components/Header.jsx'
 import Message from './Components/Message.jsx'
 import StartScreen from './Components/StartScreen.jsx'
 import Question from './Components/Questions.jsx'
 import Progress from './Components/Progress.jsx'
 import FinishScreen from './Components/FinishScreen.jsx'
+import Timer from './Components/Timer.jsx'
+
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points } = state
+  const { questions, status, index, answer, points, secondsLeft } = state
+  const [scores, setScores] = useLocalStorage('Leaderboard', [])
+
+  function handleSave(name, points) {
+    setScores([...scores, {id: Date.now(), name, points}])
+  }
 
   useEffect(() => {
     let ignore = false
@@ -39,10 +47,15 @@ function App() {
         {status === 'loading' && <Message text="Loading questions..." />}
         {status === 'error' && <Message text="Could not load the questions." />}
         {status === 'ready' && (
-          <StartScreen count={questions.length} dispatch={dispatch} />
+          <StartScreen
+            count={questions.length}
+            scores={scores}
+            dispatch={dispatch}
+          />
         )}
         {status === 'active' && (
           <>
+            <Timer secondsLeft = {secondsLeft} dispatch = {dispatch} />
             <Progress
               index={index}
               total={questions.length}
@@ -61,6 +74,9 @@ function App() {
            <FinishScreen
             points={points}
             maxPoints={questions.length * 10}
+            timeUp={secondsLeft === 0}
+            scores = {scores}
+            onSave = {handleSave}
             dispatch={dispatch}
           />
           )}
