@@ -4,11 +4,11 @@ import Header from './Components/Header.jsx'
 import Message from './Components/Message.jsx'
 import StartScreen from './Components/StartScreen.jsx'
 import Question from './Components/Questions.jsx'
-
+import Progress from './Components/Progress.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index } = state
+  const { questions, status, index, answer, points } = state
 
   useEffect(() => {
     let ignore = false
@@ -18,10 +18,10 @@ function App() {
         const res = await fetch('/questions.json')
         if (!res.ok) throw new Error('HTTP ' + res.status)
         const data = await res.json()
-      if (!ignore) dispatch({ type: 'loaded', questions: data })
+        if (!ignore) dispatch({ type: 'loaded', questions: data })
       } catch (err) {
         console.error(err)
-       if (!ignore) dispatch({ type: 'failed' })
+        if (!ignore) dispatch({ type: 'failed' })
       }
     }
 
@@ -40,7 +40,21 @@ function App() {
         {status === 'ready' && (
           <StartScreen count={questions.length} dispatch={dispatch} />
         )}
-           {status === 'active' && <Question question={questions[index]} />}
+        {status === 'active' && (
+          <>
+            <Progress
+              index={index}
+              total={questions.length}
+              points={points}
+              answer={answer}
+            />
+            <Question
+              question={questions[index]}
+              answer={answer}
+              dispatch={dispatch}
+            />
+          </>
+        )}
       </main>
     </div>
   )

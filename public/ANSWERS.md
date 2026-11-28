@@ -9,9 +9,12 @@ a wrong prediction with a correct explanation of what really happened still earn
 
 P1: B - 12. When App mounts, useEffect fetches /questions.json, parses the JSON array of 12 question objects, and saves it into the questions state while setting status to 'ready'. Because Message is imported and rendered in App when status === 'ready', it receives questions.length + ' questions loaded.' and displays 12 questions loaded.
 
-P2: C - The page goes blank and logs an error in the console because StartScreen.jsx dispatches { type: 'strat' }, which does not match case 'start': in quizReducer.js. Because of that string mismatch, the switch statement falls into its default branch and throws an "Unknown action: strat" error, crashing the app.
-P3:
-P4:
+P2: B - because when fetch('/questions.json') cannot find the file, res.ok is false (404), which triggers throw new Error('HTTP ' + res.status) and jumps to the catch block. The catch block sets status to 'error', causing App.jsx to render <Message text="Could not load the questions."/>.
+
+P3: C - The page goes blank and logs an error in the console because StartScreen.jsx dispatches { type: 'strat' }, which does not match case 'start': in quizReducer.js. Because of that string mismatch, the switch statement falls into its default branch and throws an "Unknown action: strat" error, crashing the app.
+
+P4: A — 0 / 120 points. Two options look normal, the other two turn green and red. Clicking "A string of HTML" selects index 0, which does not match question.answer (1 for "JSX that describes the UI"), so points remains 0 out of 120. In Question.jsx, optionClass highlights the wrong selected option (i === answer) in red (border-rose-500 bg-rose-50), highlights the correct option (i === correct) in green (border-teal-600 bg-teal-50), and leaves the remaining two options faded (opacity-50) while disabling all buttons.
+
 P5:
 P6:
 P7:
