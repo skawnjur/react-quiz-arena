@@ -25,7 +25,7 @@ P8: B, because custom hooks share stateful logic rather than state itself—each
 
 P9: C, because typing "Ana" triggers 3 keystrokes (A, n, a), each updating name state and re-rendering FinishScreen along with <Leaderboard> inside it, and React Strict Mode renders components twice in development (3 \times 2 = 6 logs).
 
-P10:
+P10: B, because moving <Header/> outside <SettingsContext> causes useContext(SettingsContext) inside Header to return the default value null instead of the provider's object, throwing a TypeError when trying to read difficulty from null and crashing the page blank.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
