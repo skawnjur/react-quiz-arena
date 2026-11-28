@@ -1,13 +1,14 @@
 # React Quiz Arena: Answers
 
-Name:
-GitHub username:
+Name: Varquez, John Dave D.
+GitHub username: skawnjur
 
 ## Part B · Predict, then run
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
+P1: B - Because when App mounts, useEffect fetches /questions.json, parses the JSON array of 12 question objects, and saves it into the questions state while setting status to 'ready'. Because Message is imported and rendered in App when status === 'ready', it receives questions.length + ' questions loaded.' and displays 12 questions loaded.
+
 P2:
 P3:
 P4:
