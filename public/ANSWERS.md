@@ -32,7 +32,8 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: The page goes completely blank on load, and the Console throws Error: Too many re-renders. React limits the number of renders to prevent an infinite loop. Why it happened: On the Bonus +5 XP button, onClick={giveBonus()} has parentheses (), which executes giveBonus() immediately during render instead of waiting for a click. Calling setXp inside render schedules a re-render, which calls giveBonus() again in an endless loop. Fix: Remove the parentheses so you pass the function reference instead of calling it
 
-Bug 2:
+Bug 2: Typing a single character in the name input works, but the input immediately loses focus so you have to click back into the box for every letter. Why it happened: function NameField() is defined inside function PlayerCard(). Every time name updates and PlayerCard re-renders, JavaScript creates a brand-new NameField component function. React sees a different component type on each render, unmounts the old input and mounts a fresh input wiping out focus. Fix: Move function NameField({ name, onNameChange }) outside and above PlayerCard or render the input directly inside PlayerCard instead of defining a nested component.
+
 Bug 3:
 Bug 4:
 Bug 5:
