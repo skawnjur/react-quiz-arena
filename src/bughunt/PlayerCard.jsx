@@ -24,8 +24,8 @@ function PlayerCard() {
   }
 
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1))
-    setBadges(badges)
+  setBadges([...badges, 'Badge ' + (badges.length + 1)])
+
   }
 
   let shownName = name
@@ -68,5 +68,4 @@ function PlayerCard() {
     </section>
   )
 }
-
 export default PlayerCard

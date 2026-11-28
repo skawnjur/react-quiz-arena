@@ -34,6 +34,8 @@ Bug 1: The page goes completely blank on load, and the Console throws Error: Too
 
 Bug 2: Typing a single character in the name input works, but the input immediately loses focus so you have to click back into the box for every letter. Why it happened: function NameField() is defined inside function PlayerCard(). Every time name updates and PlayerCard re-renders, JavaScript creates a brand-new NameField component function. React sees a different component type on each render, unmounts the old input and mounts a fresh input wiping out focus. Fix: Move function NameField({ name, onNameChange }) outside and above PlayerCard or render the input directly inside PlayerCard instead of defining a nested component.
 
-Bug 3:
+Bug 3: Clicking Bonus +5 XP increases XP by 1 instead of Inside the for loop, setXp(xp + 1) reads the same stale xp snapshot from the current render on all 5 iterations (e.g., 0 + 1 five times), so React batches all five updates to 1.
+Fix: Use the updater function form setXp((prev) => prev + 1) so each call adds 1 to the latest queued XP value
+
 Bug 4:
 Bug 5:
