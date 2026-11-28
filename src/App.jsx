@@ -5,6 +5,7 @@ import Message from './Components/Message.jsx'
 import StartScreen from './Components/StartScreen.jsx'
 import Question from './Components/Questions.jsx'
 import Progress from './Components/Progress.jsx'
+import FinishScreen from './Components/FinishScreen.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
@@ -51,10 +52,18 @@ function App() {
             <Question
               question={questions[index]}
               answer={answer}
+              isLast={index === questions.length - 1}
               dispatch={dispatch}
             />
           </>
         )}
+        {status === 'finished' && (
+           <FinishScreen
+            points={points}
+            maxPoints={questions.length * 10}
+            dispatch={dispatch}
+          />
+          )}
       </main>
     </div>
   )

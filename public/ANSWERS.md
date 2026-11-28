@@ -15,8 +15,8 @@ P3: C - The page goes blank and logs an error in the console because StartScreen
 
 P4: A — 0 / 120 points. Two options look normal, the other two turn green and red. Clicking "A string of HTML" selects index 0, which does not match question.answer (1 for "JSX that describes the UI"), so points remains 0 out of 120. In Question.jsx, optionClass highlights the wrong selected option (i === answer) in red (border-rose-500 bg-rose-50), highlights the correct option (i === correct) in green (border-teal-600 bg-teal-50), and leaves the remaining two options faded (opacity-50) while disabling all buttons.
 
-P5:
-P6:
+P5: B, because dispatch does not re-render the component immediately inside the click handler, so the Next button is not in the DOM yet when nextRef.current.focus() runs and nextRef.current is still null—throwing a null error in the Console while the button still renders unfocused.
+
 P7:
 P8:
 P9:
