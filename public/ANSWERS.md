@@ -37,5 +37,6 @@ Bug 2: Typing a single character in the name input works, but the input immediat
 Bug 3: Clicking Bonus +5 XP increases XP by 1 instead of Inside the for loop, setXp(xp + 1) reads the same stale xp snapshot from the current render on all 5 iterations (e.g., 0 + 1 five times), so React batches all five updates to 1.
 Fix: Use the updater function form setXp((prev) => prev + 1) so each call adds 1 to the latest queued XP value
 
-Bug 4:
-Bug 5:
+Bug 4: Clicking Earn a badge does nothing visibly at first; the new badge only shows up later when another state update (like typing a name or clicking Bonus) triggers a re-render. badges.push(...) mutates the existing array in place, and setBadges(badges) passes the exact same array reference back to React. Because Object.is(oldBadges, newBadges) is true, React assumes nothing changed and skips re-rendering. Fix: Create a brand-new array using spread syntax [...badges, ...] when calling setBadges
+
+Bug 5: Before earning any badges, a stray 0 is rendered underneath the buttons. Why it happened: In JSX, {badges.length && (...)} uses short-circuit evaluation (&&). When badges is empty, badges.length evaluates to the number 0 (falsy), and React renders the number 0 directly to the DOM instead of ignoring it like false or null. Fix: Turn the condition into a true boolean comparison (badges.length > 0)
