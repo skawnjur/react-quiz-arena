@@ -13,8 +13,23 @@ function Question({ question, answer, isLast, dispatch }) {
   const nextRef = useRef(null)
 
   useEffect(() => {
-    if (answer !== null) nextRef.current.focus()
+    if (answer !== null && nextRef.current) {
+      nextRef.current.focus()
+    }
   }, [answer])
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (answer !== null) return
+      const num = Number(e.key)
+      if (num >= 1 && num <= question.options.length) {
+        dispatch({ type: 'answer', option: num - 1 })
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [answer, question.options.length, dispatch])
 
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
@@ -31,15 +46,13 @@ function Question({ question, answer, isLast, dispatch }) {
             key={option}
             type="button"
             disabled={answer !== null}
-            onClick={() => {
-                 dispatch({ type: 'answer', option: i })
-                 nextRef.current.focus()
-               }}
+            onClick={() => dispatch({ type: 'answer', option: i })}
             className={
               'rounded-lg border-2 px-4 py-3 text-left ' +
               optionClass(i, answer, question.answer)
             }
           >
+            <span className="mr-2 font-bold text-stone-400">{i + 1}.</span>
             {option}
           </button>
         ))}
