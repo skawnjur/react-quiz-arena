@@ -21,8 +21,10 @@ P6: B, because <Timer> is only rendered inside {status === 'active' && (...)} in
 
 P7: B, because in development React Strict Mode mounts <Timer> twice, starting two separate setInterval loops. Without a cleanup function calling clearInterval(id), the first interval never stops when Strict Mode unmounts it, so both intervals run at the same time and subtract 2 seconds for every 1 real second.
 
-P8:
-P9:
+P8: B, because custom hooks share stateful logic rather than state itself—each call to useLocalStorage('leaderboard', []) creates its own separate useState instance, so updating one component's state writes to localStorage without triggering a re-render or updating the other component's state right away.
+
+P9: C, because typing "Ana" triggers 3 keystrokes (A, n, a), each updating name state and re-rendering FinishScreen along with <Leaderboard> inside it, and React Strict Mode renders components twice in development (3 \times 2 = 6 logs).
+
 P10:
 
 ## Part C · Bug hunt
