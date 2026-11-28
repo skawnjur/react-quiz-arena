@@ -7,9 +7,9 @@ GitHub username: skawnjur
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1: B - Because when App mounts, useEffect fetches /questions.json, parses the JSON array of 12 question objects, and saves it into the questions state while setting status to 'ready'. Because Message is imported and rendered in App when status === 'ready', it receives questions.length + ' questions loaded.' and displays 12 questions loaded.
+P1: B - 12. When App mounts, useEffect fetches /questions.json, parses the JSON array of 12 question objects, and saves it into the questions state while setting status to 'ready'. Because Message is imported and rendered in App when status === 'ready', it receives questions.length + ' questions loaded.' and displays 12 questions loaded.
 
-P2:
+P2: C - The page goes blank and logs an error in the console because StartScreen.jsx dispatches { type: 'strat' }, which does not match case 'start': in quizReducer.js. Because of that string mismatch, the switch statement falls into its default branch and throws an "Unknown action: strat" error, crashing the app.
 P3:
 P4:
 P5:
