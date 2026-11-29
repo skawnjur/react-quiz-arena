@@ -22,10 +22,6 @@ function App() {
     setScores([...scores, { id: Date.now(), name, points, difficulty }])
   }
 
-  function handleRestart() {
-    dispatch({ type: 'restart', questions: shuffle(questions) })
-  }
-
   useEffect(() => {
     let ignore = false
 
@@ -90,7 +86,6 @@ function App() {
               timeUp={secondsLeft === 0}
               scores={scores}
               onSave={handleSave}
-              onRestart={handleRestart}
               dispatch={dispatch}
             />
           )}
