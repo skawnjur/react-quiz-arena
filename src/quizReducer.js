@@ -13,15 +13,19 @@ export function quizReducer(state, action) {
       return { ...state, questions: action.questions, status: 'ready' }
     case 'failed':
       return { ...state, status: 'error' }
-    case 'start':
-      return { 
+    case 'start': {
+      const nextQuestions = action.questions ?? state.questions
+      return {
         ...state,
-         status: 'active',
-         index: 0,
-         answer: null,
-         points: 0,
-        secondsLeft: state.questions.length * action.secondsPerQuestion,
-       }
+        questions: nextQuestions,
+        status: 'active',
+        index: 0,
+        answer: null,
+        points: 0,
+        secondsLeft:
+          nextQuestions.length * (action.secondsPerQuestion ?? SECONDS_PER_QUESTION),
+      }
+    }
     case 'answer': {
       const question = state.questions[state.index]
       let points = state.points
@@ -33,14 +37,17 @@ export function quizReducer(state, action) {
         return { ...state, status: 'finished' }
       }
       return { ...state, index: state.index + 1, answer: null }
-
-    case 'tick' :
-         if (state.secondsLeft <= 1) {
-            return { ...state, secondsLeft: 0, status: 'finished' }
-         }
-             return { ...state, secondsLeft: state.secondsLeft - 1 }
+    case 'tick':
+      if (state.secondsLeft <= 1) {
+        return { ...state, secondsLeft: 0, status: 'finished' }
+      }
+      return { ...state, secondsLeft: state.secondsLeft - 1 }
     case 'restart':
-      return { ...state, status: 'ready' }
+      return {
+        ...state,
+        questions: action.questions ?? state.questions,
+        status: 'ready',
+      }
     default:
       throw new Error('Unknown action: ' + action.type)
   }

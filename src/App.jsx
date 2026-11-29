@@ -3,13 +3,14 @@ import { quizReducer, initialState } from './quizReducer.js'
 import { useLocalStorage } from './useLocalStorage.js'
 import { SettingsContext } from './SettingsContext.js'
 import Header from './Components/Header.jsx'
+import PlayerCard from './bughunt/PlayerCard.jsx'
 import Message from './Components/Message.jsx'
 import StartScreen from './Components/StartScreen.jsx'
 import Question from './Components/Questions.jsx'
 import Progress from './Components/Progress.jsx'
 import FinishScreen from './Components/FinishScreen.jsx'
 import Timer from './Components/Timer.jsx'
-import PlayerCard from './bughunt/PlayerCard.jsx'
+
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
@@ -19,6 +20,14 @@ function App() {
 
   function handleSave(name, points) {
     setScores([...scores, { id: Date.now(), name, points, difficulty }])
+  }
+
+  function handleStart() {
+    dispatch({ type: 'start', questions: shuffle(questions) })
+  }
+
+  function handleRestart() {
+    dispatch({ type: 'restart', questions: shuffle(questions) })
   }
 
   useEffect(() => {
@@ -54,7 +63,7 @@ function App() {
           )}
           {status === 'ready' && (
             <StartScreen
-              count={questions.length}
+             questions={questions}
               scores={scores}
               dispatch={dispatch}
             />
@@ -83,6 +92,7 @@ function App() {
               timeUp={secondsLeft === 0}
               scores={scores}
               onSave={handleSave}
+              onRestart={handleRestart}
               dispatch={dispatch}
             />
           )}

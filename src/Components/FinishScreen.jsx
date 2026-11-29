@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Leaderboard from './Leaderboard.jsx'
 
-function FinishScreen({ points, maxPoints, timeUp, scores, onSave, dispatch }) {
+function FinishScreen({ points, maxPoints, timeUp, scores, onSave, onRestart, dispatch }) {
   const [name, setName] = useState('')
   const [saved, setSaved] = useState(false)
 
@@ -55,7 +55,7 @@ function FinishScreen({ points, maxPoints, timeUp, scores, onSave, dispatch }) {
         )}
         <button
           type="button"
-          onClick={() => dispatch({ type: 'restart' })}
+          onClick={() => (onRestart ? onRestart() : dispatch({ type: 'restart' }))}
           className="mt-6 cursor-pointer rounded-lg bg-[#8B1C2C] px-8 py-3 font-semibold text-white hover:bg-[#6E1522]"
         >
           Play again
